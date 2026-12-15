@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "targetlock",
+  "version": "${version}",
+  "name": "TARGET LOCK",
+  "description": "Highlights one locked player. No auto-aim, no auto-attack.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.targetlock.TargetLockClient"] },
+  "mixins": ["targetlock.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc}",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
