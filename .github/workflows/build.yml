@@ -18,3 +18,17 @@ jobs:
         with:
           name: targetlock-${{ matrix.mc }}
           path: build/libs/*.jar
+
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: jars, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0.0 jars/*.jar --prerelease --target "$GITHUB_SHA" --title "TARGET LOCK 1.0.0 (не проверено в игре)" --notes-file RELEASE_NOTES.md
